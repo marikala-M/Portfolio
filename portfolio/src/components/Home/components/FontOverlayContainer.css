@@ -1,0 +1,113 @@
+.container {
+  position: relative;
+  width: 100%;
+  height: 50rem;
+  overflow: hidden;
+}
+
+.HomeImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.white-text-container {
+  position: relative;
+  z-index: 2;
+}
+
+.centerImage {
+  position: absolute;
+  top: 47%;
+  left: 77%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  width: 40.938rem;
+  height: 55.75rem;
+}
+
+.orange-text-container {
+  position: relative;
+  z-index: 0;
+}
+
+.overlayTextContainer {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+  z-index: 3;
+}
+
+.HomeImageText {
+  display: flex;
+  flex-direction: column;
+  margin-left: 225px;
+  align-items: center;
+}
+
+.overlayText {
+  font-size: 1.5rem;
+  border: 4px solid black;
+  padding: 1.5rem;
+  border-radius: 1.2rem;
+  background-color: #3a4b3f;
+}
+
+@media (max-width: 768px) {
+  .container {
+    height: 40rem;
+  }
+  .centerImage {
+    width: 80%;
+    height: auto;
+    top: 50%;
+    left: 50%;
+  }
+  .overlayTextContainer {
+    top: 50%;
+    left: 50%;
+    width: 80%;
+  }
+  .overlayText {
+    font-size: 1.2rem;
+    padding: 1rem;
+  }
+  .HomeImageText {
+    margin-left: 0;
+  }
+}
+@media (max-width: 450px) {
+  .container {
+    height: 35rem;
+  }
+  .centerImage {
+    width: 80%;
+    /* height: auto; */
+    top: 26%;
+    left: 60%;
+  }
+  .overlayTextContainer {
+    top: 50%;
+    left: 50%;
+    width: 80%;
+  }
+  .overlayText {
+    font-size: 1.2rem;
+    padding: 1rem;
+  }
+  .HomeImageText {
+    margin-left: 0;
+  }
+}
