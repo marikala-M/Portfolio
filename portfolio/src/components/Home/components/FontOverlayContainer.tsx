@@ -1,7 +1,7 @@
 import React from 'react';
 import './FontOverlayContainer.css';
 import TextComponent from './TextComponent';
-import icon from '/home/sharan/Downloads/port-folio/portfolio/src/components/Home/assets/white-Photoroom 1.png'
+import icon from '../assets/white-Photoroom 1.png'
 const FontOverlayContainer = () => {
   return (
     <div className="container">
@@ -18,7 +18,8 @@ const FontOverlayContainer = () => {
         <div className="white-text-container">
             <TextComponent
               text="PORTFOLIO"
-              fontSize="10rem"
+              fontSize="clamp(4rem, 10vw, 10rem)"
+              mobileFontSize="clamp(3.2rem, 13vw, 4.5rem)"
               variant="shadow"
               fillColor="white"
               shadowColor="rgba(0,0,0,0.3)"
@@ -33,7 +34,8 @@ const FontOverlayContainer = () => {
               <TextComponent
                 key={i}
                 text="PORTFOLIO"
-                fontSize="10rem"
+                fontSize="clamp(4rem, 10vw, 10rem)"
+                mobileFontSize="clamp(3.2rem, 13vw, 4.5rem)"
                 variant="stroke"
                 strokeColor="orange"
                 strokeWidth={2}

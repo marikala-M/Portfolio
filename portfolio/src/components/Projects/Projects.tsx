@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import "./Projects.css";
-import TextComponent from "../Home/components/TextComponent";
 import ProjectPreview from "./ProjectPreview";
 import HobbyIcon from "./assets/HobbyIcon.svg";
 import project1 from "./assets/Desktop - 2.svg";
@@ -19,111 +18,29 @@ const projects = [
   { id: 6, title: "Project 6", image: project6 },
 ];
 
-// ✅ Hook for responsive check
-const useIsMobile = () => {
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
-  useEffect(() => {
-    const handleResize = () => setIsMobile(window.innerWidth <= 768);
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-  return isMobile;
-};
-
 const Projects: React.FC = () => {
   const [previewImage, setPreviewImage] = useState<string | null>(null);
-  const isMobile = useIsMobile(); // ✅ check mobile or desktop
   const handlePreviewClick = (image: string) => setPreviewImage(image);
   const handleClosePreview = () => setPreviewImage(null);
 
   return (
     <section className="projects" id="projects">
-      <div style={{ display: "flex" }}>
-        {/* Language */}
-        <div className="language">
-          {isMobile ? (
-            <>
-              <p>LANGUAGE</p>
-              <div>
-                <p>English</p>
-                <p>Fluent</p>
-              </div>
-              <div>
-                <p>Tamil</p>
-                <p>Fluent</p>
-              </div>
-            </>
-          ) : (
-            <>
-              <TextComponent
-                text="LANGUAGE"
-                fontSize="3rem"
-                variant="shadow"
-                fillColor="black"
-                shadowColor="rgba(0,0,0,0.19)"
-                shadowOffset="3px 4px"
-              />
-              <div>
-                <TextComponent
-                  text="English"
-                  fontSize="1.5rem"
-                  variant="shadow"
-                  fillColor="black"
-                  shadowColor="rgba(0,0,0,0.19)"
-                  shadowOffset="3px 4px"
-                />
-                <div style={{ textAlign: "left" }}>
-                  <TextComponent
-                    text="Fluent"
-                    fontSize="1rem"
-                    variant="shadow"
-                    fillColor="black"
-                    shadowColor="rgba(0,0,0,0.19)"
-                    shadowOffset="3px 4px"
-                  />
-                </div>
-              </div>
-              <div>
-                <TextComponent
-                  text="Tamil"
-                  fontSize="1.5rem"
-                  variant="shadow"
-                  fillColor="black"
-                  shadowColor="rgba(0,0,0,0.19)"
-                  shadowOffset="3px 4px"
-                />
-                <div style={{ textAlign: "left" }}>
-                  <TextComponent
-                    text="Fluent"
-                    fontSize="1rem"
-                    variant="shadow"
-                    fillColor="black"
-                    shadowColor="rgba(0,0,0,0.19)"
-                    shadowOffset="3px 4px"
-                  />
-                </div>
-              </div>
-            </>
-          )}
+      <div className="projects-top">
+        <div className="projects-language">
+          <div className="projects-language-title">LANGUAGE</div>
+          <div className="projects-language-grid">
+            <div className="projects-language-row">
+              <div className="projects-language-name">English</div>
+              <div className="projects-language-level">Fluent</div>
+            </div>
+            <div className="projects-language-row">
+              <div className="projects-language-name">Tamil</div>
+              <div className="projects-language-level">Fluent</div>
+            </div>
+          </div>
         </div>
-<div
-  style={{
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-  }}
->
-  <img
-    src={HobbyIcon}
-    alt="Hobby Icon"
-    className="hobbyIcon"
-    style={{
-      width: isMobile ? "310px" : "550px",  // ✅ Smaller on mobile
-      height: "auto",
-    }}
-  />
-</div>
 
+        <img src={HobbyIcon} alt="Hobby Icon" className="hobbyIcon" />
       </div>
 
       <div className="project-grid">

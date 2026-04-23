@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 const TextComponent = ({
   text,
   fontSize = "1.5rem",         // default desktop size or user override
-  mobileFontSize = "3.95rem",  // forced on mobile
+  mobileFontSize,
   fontWeight = "bold",
   fontFamily = "serif",
   fillColor = "#fff",
@@ -18,6 +18,10 @@ const TextComponent = ({
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (mobileFontSize == null) {
+      setEffectiveFontSize(fontSize);
+      return;
+    }
 
     const mql = window.matchMedia("(max-width: 480px)");
     const update = () => setEffectiveFontSize(mql.matches ? mobileFontSize : fontSize);
@@ -40,7 +44,8 @@ const TextComponent = ({
     fontFamily,
     display: "inline-block",
     lineHeight: 1.2,
-    wordBreak: "break-word",
+    overflowWrap: "normal",
+    wordBreak: "keep-all",
     textAlign: "center",
     color: fillColor,
     textShadow: `${shadowOffsetX} ${shadowOffsetY} ${shadowColor}`,

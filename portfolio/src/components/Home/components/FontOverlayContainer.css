@@ -1,8 +1,9 @@
 .container {
   position: relative;
   width: 100%;
-  height: 50rem;
+  height: clamp(26rem, 80vh, 50rem);
   overflow: hidden;
+  padding-bottom: 5.5rem;
 }
 
 .HomeImage {
@@ -26,8 +27,8 @@
   left: 77%;
   transform: translate(-50%, -50%);
   z-index: 1;
-  width: 40.938rem;
-  height: 55.75rem;
+  width: clamp(14rem, 38vw, 40.938rem);
+  height: auto;
 }
 
 .orange-text-container {
@@ -53,7 +54,7 @@
 .HomeImageText {
   display: flex;
   flex-direction: column;
-  margin-left: 225px;
+  padding: 0 1rem;
   align-items: center;
 }
 
@@ -67,47 +68,52 @@
 
 @media (max-width: 768px) {
   .container {
-    height: 40rem;
+    height: clamp(22rem, 75vh, 40rem);
+    padding-bottom: 6.5rem;
   }
   .centerImage {
     width: 80%;
     height: auto;
-    top: 50%;
+    top: 46%;
     left: 50%;
+    max-height: 60vh;
   }
   .overlayTextContainer {
-    top: 50%;
+    top: auto;
+    bottom: 1rem;
     left: 50%;
-    width: 80%;
+    width: calc(100% - 2rem);
+    max-width: 24rem;
+    transform: translateX(-50%);
   }
   .overlayText {
     font-size: 1.2rem;
     padding: 1rem;
   }
   .HomeImageText {
-    margin-left: 0;
+    padding: 0 0.75rem;
   }
 }
 @media (max-width: 450px) {
   .container {
-    height: 35rem;
+    height: clamp(20rem, 70vh, 35rem);
+    padding-bottom: 7rem;
   }
   .centerImage {
     width: 80%;
-    /* height: auto; */
-    top: 26%;
-    left: 60%;
+    top: 34%;
+    left: 52%;
+    max-height: 58vh;
   }
   .overlayTextContainer {
-    top: 50%;
-    left: 50%;
-    width: 80%;
+    bottom: 0.75rem;
+    width: calc(100% - 1.25rem);
   }
   .overlayText {
-    font-size: 1.2rem;
-    padding: 1rem;
+    font-size: 1.05rem;
+    padding: 0.85rem;
   }
   .HomeImageText {
-    margin-left: 0;
+    padding: 0 0.5rem;
   }
 }

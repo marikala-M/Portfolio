@@ -4,6 +4,69 @@
   background: #f8f5ef;
 }
 
+.projects-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+
+.projects-language {
+  text-align: center;
+  color: #000;
+  min-width: min(100%, 18rem);
+}
+
+.projects-language-title {
+  font-family: serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 6vw, 3rem);
+  letter-spacing: 0.02em;
+  text-shadow: 3px 4px rgba(0, 0, 0, 0.19);
+}
+
+.projects-language-grid {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+  justify-items: center;
+}
+
+.projects-language-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.projects-language-name {
+  font-family: serif;
+  font-weight: 700;
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  text-shadow: 3px 4px rgba(0, 0, 0, 0.12);
+}
+
+.projects-language-level {
+  font-family: serif;
+  font-weight: 700;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+@media (max-width: 520px) {
+  .projects-language-grid {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+}
+
+.hobbyIcon {
+  width: min(550px, 92vw);
+  height: auto;
+}
+
 .projects-title {
   font-size: 1.8rem;
   font-weight: bold;
@@ -85,4 +148,3 @@
   .desktop-only { display: none; }
   .mobile-only { display: block; }
 }
-

@@ -2,7 +2,7 @@ import React from "react";
 import "./About.css";
 import TextComponent from "../Home/components/TextComponent";
 import png from '../Home/assets/ContactImage.svg'
-import SearchIcon from '/home/sharan/Downloads/port-folio/portfolio/src/components/Resume/assets/SearchIcons.svg'
+import SearchIcon from '../Resume/assets/SearchIcons.svg'
 const About: React.FC = () => {
   return (
     <div style={{ scrollMarginTop: "6rem" }} id="about">
@@ -23,7 +23,7 @@ const About: React.FC = () => {
         <div className="greetingText">
           <TextComponent
           text="HELLO,"
-          fontSize="5rem"
+          fontSize="clamp(2.6rem, 6vw, 5rem)"
           variant="shadow"
           fillColor="black"
           shadowColor="rgba(0,0,0,0.25)"
@@ -34,7 +34,7 @@ const About: React.FC = () => {
         <div className="nameText">
           <TextComponent
           text="I'M MARIKALA!"
-          fontSize="4rem"
+          fontSize="clamp(2.2rem, 5.5vw, 4rem)"
           variant="shadow"
           fillColor="black"
           shadowColor="rgba(0,0,0,0.25)"
